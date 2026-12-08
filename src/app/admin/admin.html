@@ -1,0 +1,59 @@
+
+<h2>Admin - Add Task</h2>
+
+<form [formGroup]="taskForm" (ngSubmit)="submitTask()">
+
+  <label>Task Title:</label>
+
+  <input
+    type="text"
+    formControlName="title"
+    placeholder="Enter task title"
+  />
+
+  @if (taskForm.get('title')?.touched &&
+       taskForm.get('title')?.errors?.['required']) {
+    <p style="color: red;">Title is required.</p>
+  }
+
+  @if (taskForm.get('title')?.touched &&
+       taskForm.get('title')?.errors?.['minlength']) {
+    <p style="color: red;">Title must be at least 3 characters.</p>
+  }
+
+  @if (taskForm.get('title')?.touched &&
+       taskForm.get('title')?.errors?.['minTitleLength']) {
+    <p style="color: red;">Title must contain at least 5 characters.</p>
+  }
+
+  <br><br>
+
+  <button type="submit" [disabled]="taskForm.invalid">
+    Add Task
+  </button>
+
+</form>
+
+<hr>
+
+<h2>Tasks from API (GET)</h2>
+
+@if (loading) {
+  <p>Loading tasks...</p>
+}
+
+@if (errorMessage) {
+  <p style="color: red;">{{ errorMessage }}</p>
+}
+
+@if (!loading && tasks.length === 0 && !errorMessage) {
+  <p>No tasks found.</p>
+}
+
+<ul>
+  @for (task of tasks; track task.id) {
+    <li>
+      {{ task.id }} - {{ task.title }}
+    </li>
+  }
+</ul>
